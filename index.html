@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘의 운세 뽑기</title>
+    <style>
+        body {
+            font-family: 'Apple SD Gothic Neo', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { color: #333; }
+        .message {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            color: #555;
+            min-height: 50px;
+            font-weight: bold;
+        }
+        button {
+            background-color: #0070f3; /* Vercel의 상징색 */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #0051a2; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔮 오늘의 운세</h1>
+        <div class="message" id="luck-message">아래 버튼을 눌러보세요!</div>
+        <button onclick="getLuck()">운세 확인하기</button>
+    </div>
+
+    <script>
+        function getLuck() {
+            const messages = [
+                "오늘은 무엇을 해도 잘 풀릴 거예요! 😄",
+                "예상치 못한 기분 좋은 소식이 찾아옵니다. 📩",
+                "잠시 휴식을 취하면 더 좋은 아이디어가 떠오를 거예요. ☕",
+                "주변 사람에게 친절을 베풀면 행운이 돌아옵니다. 🍀",
+                "작은 노력이 큰 결실을 맺는 날입니다. 🔥"
+            ];
+            const randomIndex = Math.floor(Math.random() * messages.length);
+            document.getElementById('luck-message').innerText = messages[randomIndex];
+        }
+    </script>
+</html>
+</body>
